@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Классификатор</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body { font-family: sans-serif; text-align: center; padding: 20px; background: #111; color: #fff; margin: 0; }
+video, img { max-width: 100%; border-radius: 12px; margin: 10px 0; }
+button { padding: 12px 24px; font-size: 16px; border-radius: 8px; border: none; background: #4CAF50; color: #fff; margin: 5px; }
+.result { font-size: 24px; margin: 15px 0; font-weight: bold; min-height: 30px; }
+.status { font-size: 14px; color: #aaa; }
+</style>
+</head>
+<body>
+<h1>🐦🐱🐶 AI Классификатор</h1>
+<video id="video" autoplay playsinline width="300"></video><br>
+<button id="start">Включить камеру</button>
+<button id="snap">Сфотографировать</button>
+<input type="file" id="file" accept="image/*" style="display:none">
+<button onclick="document.getElementById('file').click()">Выбрать фото</button>
+<div class="result" id="result">Загрузка модели...</div>
+<div class="status" id="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.0.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

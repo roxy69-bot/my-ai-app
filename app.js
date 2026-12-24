@@ -1,14 +1,14 @@
-let model;
-const NAMES = ['bi', 'ca', 'do'];
-const RU = { bi: '🐦 Птица', ca: '🐱 Кот', do: '🐶 Собака' };
-
 async function loadModel() {
+try {
 document.getElementById('status').innerText = 'Загрузка модели...';
 model = await tflite.loadTFLiteModel('model.tflite');
 document.getElementById('result').innerText = 'Модель загружена ✅';
 document.getElementById('status').innerText = '';
+} catch (e) {
+document.getElementById('result').innerText = 'Ошибка загрузки модели';
+document.getElementById('status').innerText = e.message;
 }
-
+}
 document.getElementById('start').onclick = async () => {
 const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
 document.getElementById('video').srcObject = stream;

@@ -1,3 +1,7 @@
+let model;
+const NAMES = ['bi', 'ca', 'do'];
+const RU = { bi: '🐦 Птица', ca: '🐱 Кот', do: '🐶 Собака' };
+
 async function loadModel() {
 try {
 document.getElementById('status').innerText = 'Загрузка модели...';
@@ -9,6 +13,7 @@ document.getElementById('result').innerText = 'Ошибка загрузки м�
 document.getElementById('status').innerText = e.message;
 }
 }
+
 document.getElementById('start').onclick = async () => {
 const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
 document.getElementById('video').srcObject = stream;
@@ -46,3 +51,5 @@ document.getElementById('result').innerText = RU[cls] + ' (' + conf + '%)';
 document.getElementById('result').innerText = 'Ошибка: ' + e.message;
 }
 }
+
+loadModel();

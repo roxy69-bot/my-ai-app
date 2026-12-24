@@ -1,10 +1,7 @@
-let model;
-const NAMES = ['bi', 'ca', 'do'];
-const RU = { bi: '🐦 Птица', ca: '🐱 Кот', do: '🐶 Собака' };
-
 async function loadModel() {
 try {
 document.getElementById('status').innerText = 'Загрузка модели...';
+tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/');
 model = await tflite.loadTFLiteModel('model.tflite');
 document.getElementById('result').innerText = 'Модель загружена ✅';
 document.getElementById('status').innerText = '';
